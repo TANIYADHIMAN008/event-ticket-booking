@@ -7,7 +7,7 @@ Claude  and ChatGPT .
 AI tools assisted during the development of this project, including architecture discussions, backend and frontend implementation, test development, debugging, and documentation.
 
 ### My Contribution and Learning
-I reviewed the generated code, ran the application locally, executed the backend and frontend test suites, and manually tested important user flows.
+I reviewed write and review my  code, ran the application locally, executed the backend and frontend test suites, and manually tested important user flows.
 
 Through this project, I gained practical experience with REST APIs, authentication, role-based authorization, SQLite transactions, booking validation, frontend integration, and automated testing.
 
