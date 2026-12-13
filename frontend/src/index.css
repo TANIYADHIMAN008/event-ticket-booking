@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-stage font-sans text-ink antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-violet-stub; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-45; }
+  .btn-primary { @apply btn bg-violet-stub text-white hover:bg-violet-deep; }
+  .btn-ghost { @apply btn border border-ink/15 bg-white text-ink hover:bg-ink/5; }
+  .btn-danger { @apply btn bg-coral/10 text-coral hover:bg-coral/20; }
+  .field { @apply w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-sm placeholder:text-ink-faint focus:border-violet-stub focus:outline-none focus:ring-2 focus:ring-violet-stub/25; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink-soft; }
+
+  /* The ticket: a main section and a stub, separated by a perforation with punched-out notches. */
+  .ticket { position: relative; @apply flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1px_0_rgba(23,20,51,.06),0_12px_30px_-18px_rgba(23,20,51,.35)] sm:flex-row; }
+  .ticket-stub { position: relative; @apply bg-violet-stub text-white; }
+  .ticket-stub::before, .ticket-stub::after { content: ''; @apply absolute h-5 w-5 rounded-full bg-stage; }
+  .ticket-stub::before { left: -0.625rem; top: -0.625rem; }
+  .ticket-stub::after { left: -0.625rem; bottom: -0.625rem; }
+  @media (max-width: 639px) {
+    .ticket-stub::before { left: -0.625rem; top: -0.625rem; }
+    .ticket-stub::after { left: auto; right: -0.625rem; top: -0.625rem; bottom: auto; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
