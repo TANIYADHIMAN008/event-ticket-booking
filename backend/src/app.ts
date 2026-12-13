@@ -1,6 +1,9 @@
+
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+import path from 'path';
+import fs from 'fs';
 import { Config } from './config';
 import { Db } from './db';
 import { authenticate } from './middleware/auth';
@@ -19,7 +22,6 @@ export interface AppDeps {
   clock?: Clock;
 }
 
-/** Composition root: wires services and routes together. Everything is injected, so tests can swap the DB and clock. */
 export function createServices({ db, config, clock = () => new Date() }: AppDeps) {
   const auth = new AuthService(db, config, clock);
   const events = new EventService(db, clock);
@@ -41,7 +43,23 @@ export function createApp(deps: AppDeps) {
   app.use('/api/events', eventRoutes(events, bookings, requireLogin));
   app.use('/api/bookings', bookingRoutes(bookings, requireLogin));
 
+  // Serve the React frontend from the same Render service.
+  const frontendDist = path.resolve(__dirname, '../../frontend/dist');
+
+  if (fs.existsSync(frontendDist)) {
+    app.use(express.static(frontendDist));
+
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api/')) {
+        return next();
+      }
+
+      res.sendFile(path.join(frontendDist, 'index.html'));
+    });
+  }
+
   app.use(notFoundHandler);
   app.use(errorHandler);
+
   return app;
 }
